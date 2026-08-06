@@ -279,3 +279,82 @@
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
+
+/* ============================================================
+   React DatePicker Custom Styles
+   ============================================================ */
+.booking-datepicker-input {
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+}
+
+.booking-datepicker-input:focus {
+  border-color: var(--color-gold);
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker {
+  background-color: var(--color-bg-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+  font-family: var(--font-inter), sans-serif !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.react-datepicker__header {
+  background-color: var(--color-surface) !important;
+  border-bottom: 1px solid var(--color-border-subtle) !important;
+  border-top-left-radius: var(--radius-md) !important;
+  border-top-right-radius: var(--radius-md) !important;
+  padding-top: 1rem !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header {
+  color: var(--color-gold) !important;
+  font-family: var(--font-cinzel), serif !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+.react-datepicker__day-name {
+  color: var(--color-text-muted) !important;
+  font-weight: 500 !important;
+}
+
+.react-datepicker__day {
+  color: var(--color-text-secondary) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: var(--color-surface-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: var(--gradient-gold) !important;
+  color: var(--color-bg) !important;
+  font-weight: bold !important;
+}
+
+.react-datepicker__day--disabled {
+  color: var(--color-text-muted) !important;
+  opacity: 0.3 !important;
+}
+
+.react-datepicker__triangle {
+  display: none !important; /* Hide the little triangle */
+}

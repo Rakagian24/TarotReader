@@ -5,6 +5,8 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 const steps = [
   { id: 1, label: "Layanan" },
@@ -257,22 +259,22 @@ export default function BookingPage() {
                   <label style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)" }}>
                     Tanggal Sesi
                   </label>
-                  <input
+                  <DatePicker
                     id="booking-date"
-                    type="date"
-                    value={selected.date}
-                    onChange={(e) => setSelected((p) => ({ ...p, date: e.target.value }))}
-                    min={new Date().toISOString().split("T")[0]}
-                    style={{
-                      background: "var(--color-surface-hover)",
-                      border: "1px solid var(--color-border)",
-                      borderRadius: "var(--radius-sm)",
-                      padding: "0.75rem 1rem",
-                      color: "var(--color-text-primary)",
-                      fontSize: "0.9rem",
-                      outline: "none",
-                      colorScheme: "dark",
+                    selected={selected.date ? new Date(selected.date) : null}
+                    onChange={(date: Date | null) => {
+                      if (date) {
+                        const dateStr = date.toLocaleDateString("en-CA"); // Format YYYY-MM-DD
+                        setSelected((p) => ({ ...p, date: dateStr }));
+                      } else {
+                        setSelected((p) => ({ ...p, date: "" }));
+                      }
                     }}
+                    minDate={new Date()}
+                    dateFormat="dd MMMM yyyy"
+                    placeholderText="Pilih tanggal"
+                    className="booking-datepicker-input"
+                    wrapperClassName="w-full"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
