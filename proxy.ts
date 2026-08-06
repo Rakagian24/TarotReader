@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -32,8 +32,12 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Proteksi route /dashboard (area member)
-  if (pathname.startsWith("/dashboard") || pathname.startsWith("/booking-saya") || pathname.startsWith("/profil")) {
+  // Proteksi route /dashboard, /booking-saya, /profil (area member)
+  if (
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/booking-saya") ||
+    pathname.startsWith("/profil")
+  ) {
     if (!user) {
       const redirectUrl = request.nextUrl.clone();
       redirectUrl.pathname = "/login";
