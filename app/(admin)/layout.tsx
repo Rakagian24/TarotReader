@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const adminNav = [
   { href: "/admin", label: "Dashboard", icon: "📊" },
-  { href: "/admin/reader", label: "Kelola Reader", icon: "🔮" },
-  { href: "/admin/booking", label: "Kelola Booking", icon: "📅" },
+  { href: "/admin/jadwal", label: "Kelola Jadwal", icon: "📅" },
+  { href: "/admin/booking", label: "Kelola Booking", icon: "📝" },
   { href: "/admin/layanan", label: "Kelola Layanan", icon: "💼" },
   { href: "/admin/blog", label: "Kelola Blog", icon: "✍️" },
 ];

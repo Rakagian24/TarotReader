@@ -34,29 +34,6 @@ const services = [
   },
 ];
 
-const featuredReaders = [
-  {
-    name: "Arya Wirawan",
-    specialty: ["Cinta & Relasi", "Karir"],
-    rating: 4.9,
-    sessions: 320,
-    avatar: "🔮",
-  },
-  {
-    name: "Sari Dewi",
-    specialty: ["Spiritual", "Life Path"],
-    rating: 4.8,
-    sessions: 215,
-    avatar: "🌙",
-  },
-  {
-    name: "Reza Maulana",
-    specialty: ["Keuangan", "Karir"],
-    rating: 4.7,
-    sessions: 180,
-    avatar: "⭐",
-  },
-];
 
 const testimonials = [
   {
@@ -179,8 +156,8 @@ export default function LandingPage() {
               <Button href="/booking" variant="gold" size="lg">
                 🔮 Booking Sesi Sekarang
               </Button>
-              <Button href="/reader" variant="outline" size="lg">
-                Lihat Reader Kami
+              <Button href="/jadwal" variant="outline" size="lg">
+                Lihat Ketersediaan Jadwal
               </Button>
             </div>
 
@@ -191,7 +168,7 @@ export default function LandingPage() {
             >
               {[
                 { value: "500+", label: "Sesi Selesai" },
-                { value: "15+", label: "Reader Aktif" },
+                { value: "10+", label: "Tahun Pengalaman" },
                 { value: "4.9★", label: "Rating Rata-Rata" },
                 { value: "100%", label: "Privat & Aman" },
               ].map((stat) => (
@@ -307,22 +284,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── FEATURED READERS ── */}
+      {/* ── ABOUT READER ── */}
       <section
         className="section-padding"
         style={{ background: "var(--color-bg-secondary)" }}
       >
         <div className="container-xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <Badge variant="gold" className="mb-4">Reader Unggulan</Badge>
+              <Badge variant="gold" className="mb-4">Profil Reader</Badge>
               <h2
                 style={{
                   fontFamily: "var(--font-cinzel), serif",
                   fontSize: "clamp(1.8rem, 4vw, 2.4rem)",
+                  marginBottom: "1rem"
                 }}
               >
-                Temui{" "}
+                Mengenal Lebih Dekat{" "}
                 <span
                   style={{
                     background: "var(--gradient-gold)",
@@ -331,62 +309,41 @@ export default function LandingPage() {
                     backgroundClip: "text",
                   }}
                 >
-                  Para Reader
+                  Wiwin T Sukmana
                 </span>
               </h2>
+              <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: "1.5rem" }}>
+                Halo, saya adalah pembaca tarot dengan pengalaman bertahun-tahun membantu ratusan klien menemukan kejelasan, kedamaian, dan arahan dalam hidup. Melalui kartu tarot, kita akan mengungkap pola tersembunyi dan menggali potensi terbaik dari dalam diri Anda.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {["Cinta & Relasi", "Karir & Keuangan", "Spiritual Healing", "Life Path"].map((s) => (
+                  <Badge key={s} variant="purple">{s}</Badge>
+                ))}
+              </div>
+              <Button href="/jadwal" variant="outline">
+                Cek Ketersediaan Jadwal →
+              </Button>
             </div>
-            <Button href="/reader" variant="outline" size="sm">
-              Lihat Semua →
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredReaders.map((r) => (
-              <Card key={r.name} hover className="flex flex-col">
-                <div className="flex items-center gap-4 mb-4">
-                  <div
-                    style={{
-                      width: "60px",
-                      height: "60px",
-                      borderRadius: "50%",
-                      background: "var(--color-surface-hover)",
-                      border: "2px solid var(--color-border)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "1.8rem",
-                      flexShrink: 0,
-                    }}
-                  >
-                    {r.avatar}
-                  </div>
-                  <div>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-cinzel), serif",
-                        fontSize: "1rem",
-                        marginBottom: "0.25rem",
-                      }}
-                    >
-                      {r.name}
-                    </h3>
-                    <div style={{ color: "var(--color-gold)", fontSize: "0.85rem" }}>
-                      ★ {r.rating} · {r.sessions} sesi
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {r.specialty.map((s) => (
-                    <Badge key={s} variant="purple">
-                      {s}
-                    </Badge>
-                  ))}
-                </div>
-                <Button href={`/reader`} variant="outline" size="sm" className="mt-auto">
-                  Lihat Profil
-                </Button>
-              </Card>
-            ))}
+            <div className="flex justify-center">
+              <div
+                style={{
+                  width: "100%",
+                  maxWidth: "400px",
+                  aspectRatio: "1/1",
+                  borderRadius: "50%",
+                  background: "radial-gradient(circle at 50% 50%, rgba(201,168,76,0.1) 0%, rgba(124,58,237,0.1) 100%)",
+                  border: "2px solid var(--color-border)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "8rem",
+                  boxShadow: "0 0 60px rgba(124,58,237,0.15)",
+                }}
+                className="animate-float"
+              >
+                🔮
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -415,13 +372,12 @@ export default function LandingPage() {
               </span>
             </h2>
           </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { step: "01", icon: "🎴", title: "Pilih Layanan", desc: "Tentukan metode & paket yang sesuai kebutuhanmu" },
-              { step: "02", icon: "👁️", title: "Pilih Reader", desc: "Pilih reader sesuai spesialisasi & jadwal tersedia" },
-              { step: "03", icon: "📅", title: "Booking Jadwal", desc: "Pilih slot waktu yang paling nyaman untukmu" },
-              { step: "04", icon: "✨", title: "Sesi Dimulai", desc: "Bayar & dapatkan konfirmasi. Sesi siap dimulai!" },
+              { step: "02", icon: "📅", title: "Pilih Jadwal", desc: "Cek kalender ketersediaan dan pilih slot waktu yang pas" },
+              { step: "03", icon: "📝", title: "Isi Data Diri", desc: "Lengkapi data dan fokus konsultasi Anda" },
+              { step: "04", icon: "✨", title: "Selesai & Bayar", desc: "Selesaikan pembayaran dan sesi siap dimulai!" },
             ].map((item, i) => (
               <div key={item.step} className="relative">
                 {i < 3 && (
